@@ -1,0 +1,80 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  margin: 40px;
+}
+
+table { margin: 20px auto; border-collapse: collapse; }
+th, td { border: 1px solid #333; padding: 8px 16px; }
+
+th { background-color: #f0a030; color: white; }
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.Zwykła td {background-color: rgba(255, 255, 255, 0.658);}
+.Rzadka td {background-color: rgb(0, 217, 255);}
+.Epicka td {background-color: rgb(234, 0, 255);}
+.Legendarna td {background-color: rgb(255, 217, 0);}
+.Mityczna td {background-color: rgb(255, 0, 0);}
+
+/* Legendarna – złote animowane tło */
+.Legendarna td {
+    background: linear-gradient(
+        120deg,
+        #b8860b,
+        #ffd700,
+        #fff2a8,
+        #b8860b
+    );
+    background-size: 300% 300%;
+    animation: goldAnimation 4s ease infinite;
+    font-weight: bold;
+}
+
+/* Mityczna – czerwone animowane tło */
+.Mityczna td {
+    background: linear-gradient(
+        120deg,
+        #8b0000,
+        #ff0000,
+        #ff7777,
+        #8b0000
+    );
+    background-size: 300% 300%;
+    animation: redAnimation 4s ease infinite;
+    font-weight: bold;
+}
+
+/* Animacja złotego tła */
+@keyframes goldAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Animacja czerwonego tła */
+@keyframes redAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Powiększenie wiersza po najechaniu */
+tr {
+    transition: transform 0.2s ease;
+}
+
+tr.Legendarna:hover,
+tr.Mityczna:hover {
+    transform: scale(1.02);
+}
